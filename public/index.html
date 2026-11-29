@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>I.A.N MEBEL</title>
+  <style>
+    :root {
+      --bg: #f6f2ec;
+      --card: #fff;
+      --tx: #241f1a;
+      --mu: #80756a;
+      --ac: #b8913f;
+      --ac2: #8c6a22;
+      --ln: #e8dccb;
+      --sf: #efe6d6;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #171310;
+        --card: #241f19;
+        --tx: #f3ece2;
+        --mu: #b5a894;
+        --ac: #d4ac55;
+        --ac2: #e6c37a;
+        --ln: #372f26;
+        --sf: #2e271f;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #171310;
+      --card: #241f19;
+      --tx: #f3ece2;
+      --mu: #b5a894;
+      --ac: #d4ac55;
+      --ac2: #e6c37a;
+      --ln: #372f26;
+      --sf: #2e271f;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding-bottom: 90px
+    }
+
+    .w {
+      max-width: 900px;
+      margin: auto;
+      padding: 0 14px
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--ac2);
+      font-size: 19px;
+      white-space: nowrap
+    }
+
+    #q,
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      background: var(--sf);
+      color: var(--tx);
+      font: inherit;
+      margin: 4px 0
+    }
+
+    .ban {
+      background: linear-gradient(120deg, var(--ac), var(--ac2));
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 8px 0 12px
+    }
+
+    .ban b {
+      font-size: 22px
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      scrollbar-width: none
+    }
+
+    .chip {
+      flex: none;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--tx);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font: inherit;
+      cursor: pointer
+    }
+
+    .chip.on {
+      background: var(--ac);
+      color: #fff;
+      border-color: var(--ac)
+    }
+
+    .g {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr)
+    }
+
+    @media(min-width:700px) {
+      .g {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--ln)
+    }
+
+    .cw {
+      position: relative
+    }
+
+    .trk {
+      display: flex;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      scrollbar-width: none
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .trk::-webkit-scrollbar {
+      display: none
+    }
+
+    .trk img {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      scroll-snap-align: center;
+      scroll-snap-stop: always
+    }
+
+    .trk {
+      overscroll-behavior-x: contain
+    }
+
+    .cnt {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: #0009;
+      color: #fff;
+      font-size: 12px;
+      padding: 1px 8px;
+      border-radius: 10px
+    }
+
+    .ak {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      background: #7a3cff;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 0 8px 8px 0
+    }
+
+    .bd {
+      padding: 10px 10px 12px
+    }
+
+    .pr b {
+      font-size: 19px
+    }
+
+    .pr s {
+      color: var(--mu);
+      margin-left: 6px;
+      font-size: 13px
+    }
+
+    .tg {
+      color: var(--ac2);
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-top: 2px
+    }
+
+    .nm {
+      margin: 2px 0 8px;
+      min-height: 38px
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      background: var(--sf);
+      color: var(--ac2);
+      padding: 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%
+    }
+
+    .mu {
+      color: var(--mu)
+    }
+
+    .tiles {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr)
+    }
+
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 20px 10px;
+      text-align: center;
+      color: var(--tx);
+      font: inherit;
+      cursor: pointer
+    }
+
+    .em {
+      font-size: 38px
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ln)
+    }
+
+    .st {
+      color: #1a9a55;
+      font-size: 13px;
+      text-align: right
+    }
+
+    .sm {
+      border: 1px solid var(--ln);
+      background: none;
+      color: var(--tx);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      margin: 14px 0
+    }
+
+    .pan {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 6px 16px 18px
+    }
+
+    nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      background: var(--card);
+      border-top: 1px solid var(--ln);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px))
+    }
+
+    nav button {
+      flex: 1;
+      background: none;
+      border: 0;
+      color: var(--mu);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px
+    }
+
+    nav button span {
+      font-size: 22px
+    }
+
+    nav button.on {
+      color: var(--ac2);
+      font-weight: 700
+    }
+
+    .dtop {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0
+    }
+
+    .big img {
+      aspect-ratio: 1/1.1
+    }
+
+    .sec {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 12px 0
+    }
+
+    .sec h3 {
+      margin: 0 0 8px
+    }
+
+    .big1 {
+      font-size: 26px;
+      font-weight: 800
+    }
+
+    .dc {
+      color: #e91e8c;
+      font-weight: 700;
+      margin-left: 8px
+    }
+
+    .obar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg)
+    }
+
+    .obar a {
+      background: #7a3cff;
+      color: #fff;
+      padding: 14px;
+      font-size: 17px
+    }
+
+    .logo2 {
+      width: 54px;
+      height: 54px;
+      flex: none;
+      border-radius: 12px;
+      background: var(--ac);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800
+    }
+
+    .row>div:first-child {
+      display: block
+    }
+
+    .phs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .th {
+      position: relative
+    }
+
+    .th img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px
+    }
+
+    .th button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--card)
+    }
+  </style>
+</head>
+
+<body>
+  <div class="w">
+    <main id="v-home">
+      <div class="top">
+        <div class="logo">I.A.N MEBEL</div><input id="q" placeholder="Mebel va turlarni qidirish">
+      </div>
+      <div class="ban">
+        <div>Bo‘yoqli oshxona, 1 m²</div><b>$400 dan</b>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="g" id="list"></div>
+    </main>
+    <main id="v-catalog" hidden>
+      <h2>Katalog</h2>
+      <div class="tiles" id="cats"></div>
+    </main>
+    <main id="v-orders" hidden>
+      <h2>Buyurtmalarim</h2>
+      <div id="ol"></div>
+    </main>
+    <main id="v-admin" hidden>
+      <h2>Admin panel</h2>
+      <div id="gate">
+        <p class="mu">PIN-kodni kiriting</p><input id="pin" type="password" placeholder="PIN">
+        <p><button class="btn" id="go">Kirish</button></p>
+      </div>
+      <div class="pan" id="panel" hidden>
+        <div id="st"></div>
+        <h3 id="ft">Yangi mebel qo‘shish</h3><input id="ty" list="tl"
+          placeholder="Mebel turi (Oshxona, Shkaf...)"><datalist id="tl"></datalist><input id="nm"
+          placeholder="Nomi"><input id="pc" placeholder="Narxi"><input id="op"
+          placeholder="Eski narx (ixtiyoriy, aksiya uchun)"><input id="ds"
+          placeholder="Tavsif (material, o‘lcham...)"><input id="fl" type="file" accept="image/*" multiple>
+        <div id="ph" class="phs"></div>
+        <p><button class="btn" id="add">Qo‘shish</button></p>
+        <p><button class="btn" id="cx" hidden>Bekor qilish</button></p>
+        <p id="msg" class="mu"></p>
+        <h3>Mebellar</h3>
+        <div id="dl"></div>
+        <p><button class="sm" id="lo">Chiqish</button></p>
+      </div>
+    </main>
+    <main id="v-detail" hidden></main>
+  </div>
+  <nav id="nav"><button id="n-home" data-v="home"><span>🏠</span>Bosh sahifa</button><button id="n-catalog"
+      data-v="catalog"><span>🔍</span>Katalog</button><button id="n-orders"
+      data-v="orders"><span>🧾</span>Buyurtmalarim</button><button id="n-admin"
+      data-v="admin"><span>⚙️</span>Admin</button></nav>
+  <script>const TG = "https://t.me/abulfayz1", CATS = ["Oshxona", "Shkaf", "Yotoqxona", "Divan", "Stol-stul"], EM = { Oshxona: "🍽️", Shkaf: "🚪", Yotoqxona: "🛏️", Divan: "🛋️", "Stol-stul": "🪑" };
+    const $ = i => document.getElementById(i), E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e }, J = { "Content-Type": "application/json" };
+    const api = async (u, o) => { const r = await fetch(u, o), d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || r.status); return d };
+    let items = [], admin = false, cat = "Hammasi", q = "", view = "home", editId = null, ep = [];
+    const ls = { get() { try { return JSON.parse(localStorage.getItem("ian_orders") || "[]") } catch (e) { return [] } }, set(v) { try { localStorage.setItem("ian_orders", JSON.stringify(v)) } catch (e) { } } };
+    const types = () => [...new Set(CATS.concat(items.map(x => x.type).filter(Boolean)))], N = x => parseFloat((String(x || "").replace(/\s/g, "").match(/\d+/) || ["0"])[0]);
+    const log = (item, kind) => fetch("/api/event", { method: "POST", headers: J, body: JSON.stringify({ item, kind }) }).catch(() => { });
+    function ordA(it, txt) {
+      const a = E("a", "btn", txt); a.href = TG + "?text=" + encodeURIComponent("Salom! Buyurtma bermoqchiman: " + it.name); a.target = "_blank"; a.rel = "noopener";
+      a.onclick = () => { const l = ls.get(); l.unshift({ id: it.id, name: it.name, price: it.price, t: Date.now() }); ls.set(l); log(it.id, "order") }; return a
+    }
+    function slider(it, big) {
+      const w = E("div", "cw"), t = E("div", "trk" + (big ? " big" : "")), n = E("span", "cnt", "1/" + it.photos.length);
+      it.photos.forEach((u, i) => { const im = E("img"); im.src = u; im.alt = it.name; if (i) im.loading = "lazy"; t.appendChild(im) });
+      t.onscroll = () => { n.textContent = (Math.round(t.scrollLeft / t.clientWidth) + 1) + "/" + it.photos.length }; w.append(t); if (it.photos.length > 1) w.append(n); return w
+    }
+    function card(it) {
+      const a = E("article", "card"), w = slider(it), b = E("div", "bd"), pr = E("div", "pr"); if (it.old) w.append(E("span", "ak", "AKSIYA")); w.onclick = () => detail(it);
+      pr.append(E("b", 0, it.price || "")); if (it.old) pr.append(E("s", 0, it.old)); const nm = E("div", "nm", it.name); nm.onclick = () => detail(it);
+      b.append(pr, E("div", "tg", it.type || "Mebel"), nm, ordA(it, "Buyurtma berish")); a.append(w, b); return a
+    }
+    function detail(it) {
+      view = "detail";["home", "catalog", "orders", "admin"].forEach(k => $("v-" + k).hidden = true); $("nav").hidden = true; const d = $("v-detail"); d.hidden = false; d.replaceChildren();
+      const bar = E("div", "dtop"), bk = E("button", "sm", "‹ Orqaga"); bk.onclick = () => go("home"); bar.append(bk, E("b", 0, it.name));
+      const p = E("div", "sec"), pr = E("div"), a = N(it.price), c = N(it.old); pr.append(E("span", "big1", it.price || ""));
+      if (it.old) pr.append(E("span", "dc", c > a && a ? "↓" + Math.round(100 - a * 100 / c) + "%" : "AKSIYA")); p.append(pr); if (it.old) p.append(E("s", "mu", it.old));
+      const ab = E("div", "sec"); ab.append(E("h3", 0, "Tovar haqida"), E("div", 0, it.desc || "Batafsil ma’lumot uchun sotuvchi bilan bog‘laning."));
+      const sp = E("div", "sec"); sp.append(E("h3", 0, "Xususiyatlari"));[["Turi", it.type || "Mebel"], ["Narxi", it.price || "—"]].forEach(([k, v]) => { const r = E("div", "row"); r.append(E("span", "mu", k), E("b", 0, v)); sp.appendChild(r) });
+      const s = E("div", "sec"), sr = E("div", "row"), si = E("div"), sq = E("a", "btn", "Sotuvchidan so‘rash"); si.append(E("b", 0, "I.A.N MEBEL"), E("div", "mu", "Buyurtma bo‘yicha mebel")); sr.append(E("div", "logo2", "IAN"), si);
+      sq.href = TG; sq.target = "_blank"; sq.rel = "noopener"; s.append(E("h3", 0, "Sotuvchi"), sr, sq); const ob = E("div", "obar"); ob.append(ordA(it, "Buyurtma berish"));
+      d.append(bar, slider(it, 1), p, ab, sp, s, ob); scrollTo(0, 0)
+    }
+    function home() {
+      const c = $("chips"); c.replaceChildren(...["Hammasi"].concat(types()).map(x => { const b = E("button", "chip" + (x === cat ? " on" : ""), x); b.onclick = () => { cat = x; home() }; return b }));
+      const l = items.filter(x => (cat === "Hammasi" || x.type === cat) && (x.name + " " + x.type).toLowerCase().includes(q.toLowerCase())); $("list").replaceChildren(...(l.length ? l.map(card) : [E("p", "mu", "Bu turda hozircha mebel yo‘q")]))
+    }
+    function catalog() { $("cats").replaceChildren(...types().map(x => { const n = items.filter(i => i.type === x).length, b = E("button", "tile"); b.append(E("div", "em", EM[x] || "🪑"), E("b", 0, x), E("div", "mu", n + " ta mebel")); b.onclick = () => { cat = x; go("home") }; return b })) }
+    function orders() { const l = ls.get(); $("ol").replaceChildren(...(l.length ? l.map(o => { const r = E("div", "row"), s = E("div"); s.append(E("b", 0, o.name), E("div", "mu", (o.price || "") + " · " + new Date(o.t).toLocaleString("uz-UZ"))); r.append(s, E("span", "st", "Adminga yuborildi")); return r }) : [E("p", "mu", "Hali buyurtma yo‘q. Mebel tanlab “Buyurtma berish” ni bosing.")])) }
+    async function adm() {
+      $("gate").hidden = admin; $("panel").hidden = !admin; if (!admin) return; let s; try { s = await api("/api/stats") } catch (e) { admin = false; return adm() }
+      const st = $("st"); st.replaceChildren(); const row = (a, b) => { const r = E("div", "row"); r.append(E("span", 0, a), E("b", 0, String(b))); st.appendChild(r) };
+      row("Sayt tashriflari", s.visits); row("Jami buyurtma bosishlar", s.orders); row("Mebellar soni", items.length); items.forEach(it => row("• " + it.name + " — buyurtma", s.by[it.id] || 0));
+      $("tl").replaceChildren(...types().map(t => { const o = E("option"); o.value = t; return o }));
+      $("dl").replaceChildren(...items.map(it => {
+        const r = E("div", "row"), e = E("button", "sm", "Tahrirlash"), x = E("button", "sm", "O‘chirish"); e.onclick = () => startEdit(it);
+        x.onclick = async () => { if (confirm("O‘chirilsinmi?")) { await api("/api/items/" + it.id, { method: "DELETE" }); await load() } }; r.append(E("span", 0, it.name), e, x); return r
+      }))
+    }
+    function startEdit(it) { editId = it.id; ep = it.photos.slice();["ty", "nm", "pc", "op", "ds"].forEach((i, k) => $(i).value = it[["type", "name", "price", "old", "desc"][k]] || ""); $("add").textContent = "Saqlash"; $("cx").hidden = false; $("ft").textContent = "Tahrirlash: " + it.name; th(); scrollTo(0, $("ft").getBoundingClientRect().top + scrollY - 10) }
+    function cancelEdit() { editId = null; ep = [];["ty", "nm", "pc", "op", "ds", "fl"].forEach(i => $(i).value = ""); $("add").textContent = "Qo‘shish"; $("cx").hidden = true; $("ft").textContent = "Yangi mebel qo‘shish"; th() }
+    function th() { $("ph").replaceChildren(...ep.map((u, i) => { const w = E("span", "th"), im = E("img"), x = E("button", "sm", "×"); im.src = u; x.onclick = () => { ep.splice(i, 1); th() }; w.append(im, x); return w })) }
+    async function addItem() {
+      const m = $("msg"), f = $("fl").files, v = i => $(i).value.trim(); if (!v("nm") || !v("ty") || (!f.length && !ep.length)) { m.textContent = "Tur, nom va kamida 1 ta rasm kerak"; return }
+      const fd = new FormData(); fd.append("type", v("ty")); fd.append("name", v("nm")); fd.append("price", v("pc")); fd.append("old", v("op")); fd.append("desc", v("ds")); for (const x of f) fd.append("photos", x); if (editId) fd.append("keep", JSON.stringify(ep));
+      try { m.textContent = "Yuklanmoqda..."; await api(editId ? "/api/items/" + editId : "/api/items", { method: editId ? "PUT" : "POST", body: fd }); cancelEdit(); m.textContent = "Saqlandi ✓"; await load() } catch (e) { m.textContent = "Xatolik: " + e.message }
+    }
+    function go(v) {
+      view = v; $("v-detail").hidden = true; $("nav").hidden = false;["home", "catalog", "orders", "admin"].forEach(k => { $("v-" + k).hidden = k !== v; $("n-" + k).classList.toggle("on", k === v) });
+      if (v === "home") home(); if (v === "catalog") catalog(); if (v === "orders") orders(); if (v === "admin") adm(); scrollTo(0, 0)
+    }
+    async function load() { try { items = await api("/api/items") } catch (e) { } go(view === "detail" ? "home" : view) }
+    $("q").oninput = e => { q = e.target.value; home() }; $("add").onclick = addItem; $("cx").onclick = cancelEdit;
+    $("lo").onclick = async () => { await api("/api/logout", { method: "POST" }); admin = false; adm() };
+    $("go").onclick = async () => { const p = $("pin"); try { await api("/api/login", { method: "POST", headers: J, body: JSON.stringify({ pin: p.value.trim() }) }); admin = true; p.value = ""; adm() } catch (e) { p.value = ""; p.placeholder = e.message } };
+    let ts = null; document.addEventListener("touchstart", e => { const t = e.target.closest && e.target.closest(".trk"); ts = t ? { t, x: e.touches[0].clientX, sl: t.scrollLeft, i: Math.round(t.scrollLeft / t.clientWidth) } : null }, { passive: true });
+    document.addEventListener("touchmove", e => { if (ts) ts.t.scrollLeft = ts.sl - (e.touches[0].clientX - ts.x) }, { passive: true });
+    document.addEventListener("touchend", e => { if (!ts) return; const { t, x, i } = ts; ts = null; const dx = e.changedTouches[0].clientX - x, j = Math.max(0, Math.min(t.children.length - 1, i + (dx < -25 ? 1 : dx > 25 ? -1 : 0))); t.scrollTo({ left: j * t.clientWidth, behavior: "smooth" }) }, { passive: true });
+    document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.v));
+    (async () => { try { admin = (await api("/api/me")).admin } catch (e) { } log("site", "visit"); load() })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "id": "s1",
+   "type": "Oshxona",
+   "name": "Bej bo‘yoqli oshxona, oltin detallar",
+   "price": "$400 dan / m²",
+   "old": "",
+   "desc": "Bo‘yoqli (krashenniy) zamonaviy oshxona. Material: sof bo‘yoqlarga mos MDF. Ribbed (chiziqli) yaltiroq fasadlar, Hettich tortmalar, oltin rangli detallar va o‘rnatma texnika uchun joy. Rang, o‘lcham va jihozlar buyurtma bo‘yicha tanlanadi.",
+   "photos": [
+    "/uploads/s1_0.jpg",
+    "/uploads/s1_1.jpg",
+    "/uploads/s1_2.jpg",
+    "/uploads/s1_3.jpg",
+    "/uploads/s1_4.jpg",
+    "/uploads/s1_5.jpg",
+    "/uploads/s1_6.jpg",
+    "/uploads/s1_7.jpg",
+    "/uploads/s1_8.jpg"
+   ],
+   "ts": 1
+  }
+ ],
+ "events": []
+}
