@@ -120,7 +120,7 @@ app.post("/api/items", auth, upload.array("photos", 15), async (q, r) => {
   try {
     const f = fields(q.body);
     const files = q.files || [];
-    if (!f.name  !f.type  !files.length) {
+  if (!f.name || !f.type || !files.length) {
       return r.status(400).json({ error: "Tur, nom va rasm kerak" });
     }
     const photos = await Promise.all(files.map(uploadToImgBB));
