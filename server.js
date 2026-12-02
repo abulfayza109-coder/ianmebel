@@ -1,33 +1,221 @@
-const express=require("express"),multer=require("multer"),fs=require("fs"),path=require("path"),crypto=require("crypto");
-const PIN=process.env.ADMIN_PIN||"IAN987",SECRET=process.env.SECRET||"change-me-"+PIN,PORT=process.env.PORT||3000;
-const DATA=process.env.DATA_DIR||path.join(__dirname,"data"),UP=path.join(DATA,"uploads"),DBF=path.join(DATA,"db.json");
-fs.mkdirSync(DATA,{recursive:true});
-if(!fs.existsSync(DBF))fs.cpSync(path.join(__dirname,"seed"),DATA,{recursive:true});
-fs.mkdirSync(UP,{recursive:true});
-const load=()=>JSON.parse(fs.readFileSync(DBF,"utf8")),save=d=>{fs.writeFileSync(DBF+".tmp",JSON.stringify(d));fs.renameSync(DBF+".tmp",DBF)};
-const sign=e=>crypto.createHmac("sha256",SECRET).update(String(e)).digest("hex");
-const ok=t=>{if(!t)return false;const[e,s]=t.split(".");return +e>Date.now()&&s===sign(e)};
-const auth=(q,r,n)=>{const m=(q.headers.cookie||"").match(/adm=([^;]+)/);ok(m&&m[1])?n():r.status(401).json({error:"Kirish kerak"})};
-const tries={};
-const up=multer({storage:multer.diskStorage({destination:UP,filename:(q,f,cb)=>cb(null,crypto.randomBytes(8).toString("hex")+path.extname(f.originalname).toLowerCase().replace(/[^.a-z0-9]/g,""))}),limits:{fileSize:10e6,files:15},fileFilter:(q,f,cb)=>cb(null,/^image\//.test(f.mimetype))});
-const app=express();app.set("trust proxy",1);app.use(express.json());
-app.post("/api/login",(q,r)=>{const ip=q.ip,t=tries[ip]=(tries[ip]||[]).filter(x=>x>Date.now()-9e5);if(t.length>=10)return r.status(429).json({error:"Ko‘p urinish, keyinroq qayta urining"});
- if(String(q.body.pin||"")!==PIN){t.push(Date.now());return r.status(401).json({error:"PIN noto‘g‘ri"})}
- const e=Date.now()+7*864e5;r.setHeader("Set-Cookie","adm="+e+"."+sign(e)+"; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800"+(q.secure?"; Secure":""));r.json({ok:1})});
-app.get("/api/me",(q,r)=>{const m=(q.headers.cookie||"").match(/adm=([^;]+)/);r.json({admin:ok(m&&m[1])})});
-app.post("/api/logout",(q,r)=>{r.setHeader("Set-Cookie","adm=; Path=/; Max-Age=0");r.json({ok:1})});
-app.get("/api/items",(q,r)=>r.json(load().items.sort((a,b)=>b.ts-a.ts)));
-const fields=b=>({type:String(b.type||"").slice(0,60),name:String(b.name||"").slice(0,120),price:String(b.price||"").slice(0,60),old:String(b.old||"").slice(0,60),desc:String(b.desc||"").slice(0,3000)});
-app.post("/api/items",auth,up.array("photos",15),(q,r)=>{const f=fields(q.body);if(!f.name||!f.type||!q.files.length)return r.status(400).json({error:"Tur, nom va rasm kerak"});
- const d=load(),it=Object.assign({id:crypto.randomBytes(5).toString("hex"),photos:q.files.map(x=>"/uploads/"+x.filename),ts:Date.now()},f);d.items.push(it);save(d);r.json(it)});
-app.put("/api/items/:id",auth,up.array("photos",15),(q,r)=>{const d=load(),it=d.items.find(x=>x.id===q.params.id);if(!it)return r.status(404).json({error:"Topilmadi"});
- let keep;try{keep=JSON.parse(q.body.keep)}catch(e){keep=it.photos}keep=keep.filter(p=>it.photos.includes(p));
- const np=q.files.map(x=>"/uploads/"+x.filename);it.photos.filter(p=>!keep.includes(p)).forEach(p=>fs.unlink(path.join(UP,path.basename(p)),()=>{}));
- Object.assign(it,fields(q.body),{photos:keep.concat(np)});if(!it.photos.length)return r.status(400).json({error:"Kamida 1 ta rasm kerak"});save(d);r.json(it)});
-app.delete("/api/items/:id",auth,(q,r)=>{const d=load(),it=d.items.find(x=>x.id===q.params.id);if(!it)return r.status(404).json({error:"Topilmadi"});
- it.photos.forEach(p=>fs.unlink(path.join(UP,path.basename(p)),()=>{}));d.items=d.items.filter(x=>x!==it);save(d);r.json({ok:1})});
-app.post("/api/event",(q,r)=>{const{item,kind}=q.body||{};if(!["visit","order"].includes(kind))return r.status(400).end();const d=load();d.events.push({item:String(item||"").slice(0,20),kind,t:Date.now()});if(d.events.length>30000)d.events.splice(0,5000);save(d);r.json({ok:1})});
-app.get("/api/stats",auth,(q,r)=>{const e=load().events,by={};e.filter(x=>x.kind==="order").forEach(x=>by[x.item]=(by[x.item]||0)+1);r.json({visits:e.filter(x=>x.kind==="visit").length,orders:e.filter(x=>x.kind==="order").length,by})});
-app.use("/uploads",express.static(UP,{maxAge:"30d"}));app.use(express.static(path.join(__dirname,"public")));
-app.use((e,q,r,n)=>r.status(400).json({error:e.message}));
-app.listen(PORT,()=>console.log("http://localhost:"+PORT));
+const express = require("express");
+const multer = require("multer");
+const path = require("path");
+const crypto = require("crypto");
+const mongoose = require("mongoose");
+const cloudinary = require("cloudinary").v2;
+
+const PIN = process.env.ADMIN_PIN || "IAN987";
+const SECRET = process.env.SECRET || "change-me-" + PIN;
+const PORT = process.env.PORT || 3000;
+const MONGO_URI = process.env.MONGO_URI || "";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || "",
+  api_key: process.env.CLOUDINARY_API_KEY || "",
+  api_secret: process.env.CLOUDINARY_API_SECRET || ""
+});
+
+mongoose.connect(MONGO_URI)
+  .then(() => console.log("MongoDB ulandi"))
+  .catch(err => console.error("MongoDB xato:", err.message));
+
+const itemSchema = new mongoose.Schema({
+  id: { type: String, unique: true, index: true },
+  type: String,
+  name: String,
+  price: String,
+  old: String,
+  desc: String,
+  photos: [String],
+  ts: { type: Number, default: Date.now }
+});
+
+const eventSchema = new mongoose.Schema({
+  item: String,
+  kind: String,
+  t: { type: Number, default: Date.now }
+});
+
+const Item = mongoose.model("Item", itemSchema);
+const Event = mongoose.model("Event", eventSchema);
+
+const sign = e => crypto.createHmac("sha256", SECRET).update(String(e)).digest("hex");
+const ok = t => {
+  if (!t) return false;
+  const [e, s] = t.split(".");
+  return +e > Date.now() && s === sign(e);
+};
+const auth = (q, r, n) => {
+  const m = (q.headers.cookie || "").match(/adm=([^;]+)/);
+  ok(m && m[1]) ? n() : r.status(401).json({ error: "Kirish kerak" });
+};
+
+const tries = {};
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10e6, files: 15 },
+  fileFilter: (q, f, cb) => cb(null, /^image\//.test(f.mimetype))
+});
+
+function uploadToCloud(file) {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder: "ianmebel", resource_type: "image" },
+      (err, res) => err ? reject(err) : resolve(res.secure_url)
+    );
+    stream.end(file.buffer);
+  });
+}
+
+const app = express();
+app.set("trust proxy", 1);
+app.use(express.json());
+
+app.post("/api/login", (q, r) => {
+  const ip = q.ip;
+  const t = (tries[ip] = (tries[ip] || []).filter(x => x > Date.now() - 9e5));
+  if (t.length >= 10) return r.status(429).json({ error: "Ko‘p urinish, keyinroq qayta urining" });
+  if (String((q.body && q.body.pin) || "") !== PIN) {
+    t.push(Date.now());
+    return r.status(401).json({ error: "PIN noto‘g‘ri" });
+  }
+  const e = Date.now() + 7 * 864e5;
+  r.setHeader(
+    "Set-Cookie",
+    "adm=" + e + "." + sign(e) + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800" + (q.secure ? "; Secure" : "")
+  );
+  r.json({ ok: 1 });
+});
+
+app.get("/api/me", (q, r) => {
+  const m = (q.headers.cookie || "").match(/adm=([^;]+)/);
+  r.json({ admin: ok(m && m[1]) });
+});
+
+app.post("/api/logout", (q, r) => {
+  r.setHeader("Set-Cookie", "adm=; Path=/; Max-Age=0");
+  r.json({ ok: 1 });
+});
+
+app.get("/api/items", async (q, r) => {
+  try {
+    const items = await Item.find({}, { _id: 0, __v: 0 }).sort({ ts: -1 }).lean();
+    r.json(items);
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+const fields = b => ({
+  type: String((b && b.type) || "").slice(0, 60),
+  name: String((b && b.name) || "").slice(0, 120),
+  price: String((b && b.price) || "").slice(0, 60),
+  old: String((b && b.old) || "").slice(0, 60),
+  desc: String((b && b.desc) || "").slice(0, 3000)
+});
+
+app.post("/api/items", auth, upload.array("photos", 15), async (q, r) => {
+  try {
+    const f = fields(q.body);
+    const files = q.files || [];
+    if (!f.name  !f.type  !files.length) {
+      return r.status(400).json({ error: "Tur, nom va rasm kerak" });
+    }
+    const photos = await Promise.all(files.map(uploadToCloud));
+    const doc = await Item.create(
+      Object.assign({ id: crypto.randomBytes(5).toString("hex"), photos, ts: Date.now() }, f)
+    );
+    r.json({
+      id: doc.id,
+      type: doc.type,
+      name: doc.name,
+      price: doc.price,
+      old: doc.old,
+      desc: doc.desc,
+      photos: doc.photos,
+      ts: doc.ts
+    });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.put("/api/items/:id", auth, upload.array("photos", 15), async (q, r) => {
+  try {
+    const it = await Item.findOne({ id: q.params.id });
+    if (!it) return r.status(404).json({ error: "Topilmadi" });
+    let keep;
+    try {
+      keep = JSON.parse(q.body.keep);
+    } catch (e) {
+      keep = it.photos;
+    }
+    if (!Array.isArray(keep)) keep = it.photos;
+    keep = keep.filter(p => it.photos.includes(p));
+    const np = await Promise.all((q.files || []).map(uploadToCloud));
+    const finalPhotos = keep.concat(np);
+    if (!finalPhotos.length) return r.status(400).json({ error: "Kamida 1 ta rasm kerak" });
+    Object.assign(it, fields(q.body), { photos: finalPhotos });
+    await it.save();
+    r.json({
+      id: it.id,
+      type: it.type,
+      name: it.name,
+      price: it.price,
+      old: it.old,
+      desc: it.desc,
+      photos: it.photos,
+      ts: it.ts
+    });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.delete("/api/items/:id", auth, async (q, r) => {
+  try {
+    const deleted = await Item.findOneAndDelete({ id: q.params.id });
+    if (!deleted) return r.status(404).json({ error: "Topilmadi" });
+    r.json({ ok: 1 });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.post("/api/event", async (q, r) => {
+  try {
+    const { item, kind } = q.body || {};
+    if (!["visit", "order"].includes(kind)) return r.status(400).end();
+    await Event.create({ item: String(item || "").slice(0, 20), kind, t: Date.now() });
+    const count = await Event.countDocuments();
+    if (count > 30000) {
+      const oldest = await Event.find({}, { _id: 1 }).sort({ t: 1 }).limit(5000).lean();
+      await Event.deleteMany({ _id: { $in: oldest.map(x => x._id) } });
+    }
+    r.json({ ok: 1 });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.get("/api/stats", auth, async (q, r) => {
+  try {
+    const events = await Event.find({}, { _id: 0, item: 1, kind: 1 }).lean();
+    const by = {};
+    events.filter(x => x.kind === "order").forEach(x => {
+      by[x.item] = (by[x.item] || 0) + 1;
+    });
+    r.json({
+      visits: events.filter(x => x.kind === "visit").length,
+      orders: events.filter(x => x.kind === "order").length,
+      by
+    });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.use(express.static(path.join(__dirname, "public")));
+app.use((e, q, r, n) => r.status(400).json({ error: e.message }));
+app.listen(PORT, () => console.log("http://localhost:" + PORT));
