@@ -3,18 +3,12 @@ const multer = require("multer");
 const path = require("path");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
-const cloudinary = require("cloudinary").v2;
 
 const PIN = process.env.ADMIN_PIN || "IAN987";
 const SECRET = process.env.SECRET || "change-me-" + PIN;
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || "";
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || "",
-  api_key: process.env.CLOUDINARY_API_KEY || "",
-  api_secret: process.env.CLOUDINARY_API_SECRET || ""
-});
+const IMGBB_API_KEY = process.env.IMGBB_API_KEY || "";
 
 mongoose.connect(MONGO_URI)
   .then(() => console.log("MongoDB ulandi"))
@@ -58,14 +52,21 @@ const upload = multer({
   fileFilter: (q, f, cb) => cb(null, /^image\//.test(f.mimetype))
 });
 
-function uploadToCloud(file) {
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      { folder: "ianmebel", resource_type: "image" },
-      (err, res) => err ? reject(err) : resolve(res.secure_url)
-    );
-    stream.end(file.buffer);
+async function uploadToImgBB(file) {
+  if (!IMGBB_API_KEY) throw new Error("IMGBB_API_KEY sozlanmagan");
+  const form = new FormData();
+  form.append("key", IMGBB_API_KEY);
+  form.append("image", file.buffer.toString("base64"));
+
+  const resp = await fetch("https://api.imgbb.com/1/upload", {
+    method: "POST",
+    body: form
   });
+  const data = await resp.json();
+  if (!resp.ok  !data.success  !data.data || !data.data.url) {
+    throw new Error((data && data.error && data.error.message) || "ImgBB yuklashda xato");
+  }
+  return data.data.url;
 }
 
 const app = express();
@@ -122,7 +123,7 @@ app.post("/api/items", auth, upload.array("photos", 15), async (q, r) => {
     if (!f.name  !f.type  !files.length) {
       return r.status(400).json({ error: "Tur, nom va rasm kerak" });
     }
-    const photos = await Promise.all(files.map(uploadToCloud));
+    const photos = await Promise.all(files.map(uploadToImgBB));
     const doc = await Item.create(
       Object.assign({ id: crypto.randomBytes(5).toString("hex"), photos, ts: Date.now() }, f)
     );
@@ -153,7 +154,7 @@ app.put("/api/items/:id", auth, upload.array("photos", 15), async (q, r) => {
     }
     if (!Array.isArray(keep)) keep = it.photos;
     keep = keep.filter(p => it.photos.includes(p));
-    const np = await Promise.all((q.files || []).map(uploadToCloud));
+    const np = await Promise.all((q.files || []).map(uploadToImgBB));
     const finalPhotos = keep.concat(np);
     if (!finalPhotos.length) return r.status(400).json({ error: "Kamida 1 ta rasm kerak" });
     Object.assign(it, fields(q.body), { photos: finalPhotos });
