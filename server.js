@@ -63,7 +63,7 @@ async function uploadToImgBB(file) {
     body: form
   });
   const data = await resp.json();
-  if (!resp.ok  !data.success  !data.data || !data.data.url) {
+  if (!resp.ok || !data.success || !data.data || !data.data.url) {
     throw new Error((data && data.error && data.error.message) || "ImgBB yuklashda xato");
   }
   return data.data.url;
