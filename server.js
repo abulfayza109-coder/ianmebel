@@ -25,6 +25,15 @@ const itemSchema = new mongoose.Schema({
   ts: { type: Number, default: Date.now }
 });
 
+const reelSchema = new mongoose.Schema({
+  id: { type: String, unique: true, index: true },
+  title: String,
+  desc: String,
+  videoUrl: String,
+  videoData: String,
+  ts: { type: Number, default: Date.now }
+});
+
 const eventSchema = new mongoose.Schema({
   item: String,
   kind: String,
@@ -32,6 +41,7 @@ const eventSchema = new mongoose.Schema({
 });
 
 const Item = mongoose.model("Item", itemSchema);
+const Reel = mongoose.model("Reel", reelSchema);
 const Event = mongoose.model("Event", eventSchema);
 
 const sign = e => crypto.createHmac("sha256", SECRET).update(String(e)).digest("hex");
@@ -71,7 +81,7 @@ async function uploadToImgBB(file) {
 
 const app = express();
 app.set("trust proxy", 1);
-app.use(express.json());
+app.use(express.json({ limit: "25mb" }));
 
 app.post("/api/login", (q, r) => {
   const ip = q.ip;
@@ -120,7 +130,7 @@ app.post("/api/items", auth, upload.array("photos", 15), async (q, r) => {
   try {
     const f = fields(q.body);
     const files = q.files || [];
-  if (!f.name || !f.type || !files.length) {
+    if (!f.name || !f.type || !files.length) {
       return r.status(400).json({ error: "Tur, nom va rasm kerak" });
     }
     const photos = await Promise.all(files.map(uploadToImgBB));
@@ -177,6 +187,59 @@ app.put("/api/items/:id", auth, upload.array("photos", 15), async (q, r) => {
 app.delete("/api/items/:id", auth, async (q, r) => {
   try {
     const deleted = await Item.findOneAndDelete({ id: q.params.id });
+    if (!deleted) return r.status(404).json({ error: "Topilmadi" });
+    r.json({ ok: 1 });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+/* Reels (Topshirilgan obyektlar) */
+app.get("/api/reels", async (q, r) => {
+  try {
+    const list = await Reel.find({}, { _id: 0, __v: 0 }).sort({ ts: -1 }).lean();
+    r.json(list);
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.post("/api/reels", auth, async (q, r) => {
+  try {
+    const title = String((q.body && q.body.title) || "").trim().slice(0, 140);
+    const desc = String((q.body && q.body.desc) || "").trim().slice(0, 1000);
+    const videoUrl = String((q.body && q.body.videoUrl) || "").trim().slice(0, 1000);
+    const videoData = String((q.body && q.body.videoData) || "");
+    if (!title || (!videoUrl && !videoData)) {
+      return r.status(400).json({ error: "Obyekt nomi va video havola yoki fayl kerak" });
+    }
+    if (videoData.length > 11e6) {
+      return r.status(400).json({ error: "Video fayl juda katta (8 MB gacha yoki havola kiriting)" });
+    }
+    const doc = await Reel.create({
+      id: "r_" + crypto.randomBytes(5).toString("hex"),
+      title,
+      desc,
+      videoUrl,
+      videoData,
+      ts: Date.now()
+    });
+    r.json({
+      id: doc.id,
+      title: doc.title,
+      desc: doc.desc,
+      videoUrl: doc.videoUrl,
+      videoData: doc.videoData,
+      ts: doc.ts
+    });
+  } catch (e) {
+    r.status(500).json({ error: e.message });
+  }
+});
+
+app.delete("/api/reels/:id", auth, async (q, r) => {
+  try {
+    const deleted = await Reel.findOneAndDelete({ id: q.params.id });
     if (!deleted) return r.status(404).json({ error: "Topilmadi" });
     r.json({ ok: 1 });
   } catch (e) {
