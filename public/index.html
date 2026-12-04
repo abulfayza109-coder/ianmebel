@@ -13,7 +13,6 @@
       --bg: #360b16;
       --bg-deep: #24060e;
       --card: #ffffff;
-      --card-cream: #fcf9f2;
       --tx-light: #fdf8ee;
       --tx-dark: #231417;
       --mu-light: #d7bfa8;
@@ -23,8 +22,6 @@
       --gold-dark: #9e7b1c;
       --gold-grad: linear-gradient(135deg, #e5c158 0%, #c69c2b 50%, #a9811b 100%);
       --ln-gold: rgba(212, 175, 55, 0.42);
-      --ln-card: rgba(184, 145, 63, 0.35);
-      --sf-dark: rgba(255, 255, 255, 0.08);
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
     }
@@ -48,7 +45,7 @@
         linear-gradient(180deg, #3e0d1a 0%, #2a0710 100%);
       color: var(--tx-light);
       font: 14px/1.4 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      padding-bottom: 96px;
+      padding-bottom: 104px;
     }
 
     .w {
@@ -62,7 +59,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(38, 7, 15, 0.92);
+      background: rgba(38, 7, 15, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--ln-gold);
@@ -74,7 +71,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .logo {
@@ -82,7 +79,7 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       color: var(--gold-light);
-      font-size: 20px;
+      font-size: 19px;
       white-space: nowrap;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
@@ -90,9 +87,9 @@
     .logo span {
       display: block;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 500;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       color: var(--mu-light);
       text-transform: uppercase;
       margin-top: -2px;
@@ -101,12 +98,13 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      position: relative;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       border: 1px solid var(--ln-gold);
       background: rgba(212, 175, 55, 0.12);
@@ -116,6 +114,24 @@
       justify-content: center;
       font-size: 15px;
       cursor: pointer;
+      text-decoration: none;
+    }
+
+    .badge-cnt {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 10px;
+      background: var(--gold-grad);
+      color: #231206;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .search-wrap {
@@ -126,8 +142,7 @@
 
     #q,
     input,
-    select,
-    textarea {
+    select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--ln-gold);
@@ -139,8 +154,7 @@
     }
 
     #q::placeholder,
-    input::placeholder,
-    textarea::placeholder {
+    input::placeholder {
       color: rgba(253, 248, 238, 0.55);
     }
 
@@ -154,12 +168,36 @@
       cursor: pointer;
     }
 
+    /* Quick Action Strip (Kalkulyator & Bepul O'lchov) */
+    .quick-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 4px 0 10px;
+    }
+
+    .qtool-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 13px;
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.13);
+      color: var(--gold-light);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Promo Banner */
     .ban {
       background: linear-gradient(135deg, #4f1323 0%, #2b0710 100%);
       border: 1px solid var(--gold);
       border-radius: 16px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       margin: 4px 0 12px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(212, 175, 55, 0.14);
       display: flex;
@@ -170,25 +208,25 @@
 
     .ban-tag {
       display: inline-block;
-      font-size: 9.5px;
-      letter-spacing: 1.5px;
+      font-size: 9px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold-light);
       border: 1px solid var(--ln-gold);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 20px;
       margin-bottom: 3px;
     }
 
     .ban-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--tx-light);
     }
 
     .ban b {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 20px;
+      font-size: 19px;
       color: var(--gold-light);
       white-space: nowrap;
     }
@@ -290,6 +328,30 @@
       scroll-snap-stop: always;
     }
 
+    .fav-btn {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.92);
+      color: #360b16;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .fav-btn.liked {
+      background: #360b16;
+      color: #ff4d6d;
+    }
+
     .cnt {
       position: absolute;
       right: 6px;
@@ -311,9 +373,9 @@
       border: 1px solid var(--gold);
       color: var(--gold-light);
       font-weight: 700;
-      font-size: 9.5px;
+      font-size: 9px;
       letter-spacing: 0.6px;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 14px;
     }
 
@@ -385,7 +447,144 @@
       margin-top: auto;
     }
 
-    /* Reels Section (Topshirilgan obyektlar) */
+    /* Calculator & Zamer Form */
+    .calc-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
+      color: var(--tx-dark);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      margin: 10px 0 16px;
+    }
+
+    .calc-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #360b16;
+      margin: 10px 0 5px;
+    }
+
+    .calc-box select,
+    .calc-box input[type="text"],
+    .calc-box input[type="tel"] {
+      width: 100%;
+      background: #fff;
+      color: #231417;
+      border: 1px solid rgba(184, 145, 63, 0.6);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: #9e7b1c;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    .meter-pill {
+      background: #360b16;
+      color: var(--gold-light);
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+      color: #231417;
+      cursor: pointer;
+    }
+
+    .chk-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: #360b16;
+      margin: 0;
+    }
+
+    .calc-res {
+      background: #360b16;
+      color: var(--tx-light);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0 12px;
+    }
+
+    .calc-res small {
+      color: var(--mu-light);
+      font-size: 11.5px;
+      display: block;
+    }
+
+    .calc-res b {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      display: block;
+      margin: 3px 0;
+    }
+
+    /* FAQ Accordion */
+    .faq-wrap {
+      margin-top: 22px;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--ln-gold);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 12px 14px;
+      font-weight: 600;
+      color: var(--gold-light);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 14px 12px;
+      color: var(--tx-light);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Reels Section */
     .reels-sub {
       color: var(--mu-light);
       font-size: 13px;
@@ -479,7 +678,7 @@
     h2 {
       font-family: "Playfair Display", Georgia, serif;
       color: var(--gold-light);
-      font-size: 23px;
+      font-size: 22px;
       margin: 14px 0 12px;
     }
 
@@ -565,6 +764,26 @@
       cursor: pointer;
     }
 
+    /* Floating Call Button */
+    .float-call {
+      position: fixed;
+      right: 14px;
+      bottom: 74px;
+      z-index: 28;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      color: #241204;
+      border: 2px solid #fff3c4;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
     /* Bottom Navigation */
     nav {
       position: fixed;
@@ -586,7 +805,7 @@
       border: 0;
       color: var(--mu-light);
       font: inherit;
-      font-size: 10.5px;
+      font-size: 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -596,7 +815,7 @@
     }
 
     nav button span {
-      font-size: 19px;
+      font-size: 18px;
     }
 
     nav button.on {
@@ -713,7 +932,7 @@
       padding: 0;
     }
 
-    #panel input, #panel textarea {
+    #panel input {
       margin: 5px 0;
     }
 
@@ -739,8 +958,9 @@
         <div class="top">
           <div class="logo">I.A.N MEBEL<span>Klassik & Zamonaviy</span></div>
           <div class="top-actions">
-            <button class="icon-btn" id="btn-cat-shortcut" title="Katalog">☰</button>
-            <button class="icon-btn" id="btn-ord-shortcut" title="Buyurtmalarim">🛍️</button>
+            <button class="icon-btn" id="btn-fav-shortcut" title="Sevimlilar">❤️<span class="badge-cnt" id="fav-badge" hidden>0</span></button>
+            <button class="icon-btn" id="btn-calc-shortcut" title="Narx kalkulyatori">🧮</button>
+            <a class="icon-btn" href="tel:+998978168708" title="Qo‘ng‘iroq qilish">📞</a>
           </div>
         </div>
         <div class="search-wrap">
@@ -753,6 +973,11 @@
         </div>
       </div>
 
+      <div class="quick-tools">
+        <button class="qtool-btn" id="open-calc-top">🧮 Narxni hisoblash</button>
+        <button class="qtool-btn" id="open-zamer-top">📐 Bepul o‘lchov (Zamer)</button>
+      </div>
+
       <div class="ban">
         <div>
           <span class="ban-tag">Maxsus taklif</span>
@@ -763,6 +988,26 @@
 
       <div class="chips" id="chips"></div>
       <div class="g" id="list"></div>
+
+      <section class="faq-wrap">
+        <h2>Ko‘p beriladigan savollar & Kafolat</h2>
+        <details class="faq-item" open>
+          <summary>Yetkazib berish va o‘rnatish bepulmi?</summary>
+          <p>Ha, Yangiyo‘l va Toshkent shahri bo‘ylab yetkazib berish hamda professional ustalar tomonidan o‘rnatish mutlaqo bepul.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Mebel necha kunda tayyor bo‘ladi?</summary>
+          <p>Murakkabligiga qarab 10 kundan 25 ish kunigacha sifatli tarzda tayyorlanib, o‘rnatib beriladi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Kafolat beriladimi?</summary>
+          <p>Barcha mebellarimiz va furnituralarimizga 2 yildan 5 yilgacha rasmiy kafolat beramiz.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O‘lchov olish (Zamer) pullikmi?</summary>
+          <p>Yo‘q, ustamiz uyingizga borib o‘lchov olishi, 3D dizayn va material namunalarini ko‘rsatishi bepul.</p>
+        </details>
+      </section>
     </main>
 
     <main id="v-catalog" hidden>
@@ -774,6 +1019,68 @@
       <h2>Topshirilgan obyektlar</h2>
       <p class="reels-sub">Mijozlarga o‘rnatib, topshirilgan mebel loyihalaridan qisqa videolar</p>
       <div class="reels-grid" id="reels-list"></div>
+    </main>
+
+    <main id="v-calc" hidden>
+      <h2>Narx kalkulyatori</h2>
+      <div class="calc-box">
+        <label for="c-type">Mebel turi</label>
+        <select id="c-type">
+          <option value="oshxona">Oshxona garnituri</option>
+          <option value="shkaf">Kiyim shkafi / Kupe</option>
+          <option value="yotoqxona">Yotoqxona to‘plami</option>
+          <option value="divan">Yumshoq mebel / Divan</option>
+        </select>
+
+        <label for="c-mat">Material turi</label>
+        <select id="c-mat">
+          <option value="250">LDSP (Sifatli va hamyonbop — $250 / m)</option>
+          <option value="350">Akril / MDF plyonka ($350 / m)</option>
+          <option value="400" selected>MDF Bo‘yoq (Premium — $400 / m)</option>
+          <option value="520">Klassik o‘ymakor MDF ($520 / m)</option>
+        </select>
+
+        <label for="c-len">Taxminiy uzunligi (metrda)</label>
+        <div class="range-wrap">
+          <input type="range" id="c-len" min="1.5" max="10" step="0.5" value="3.5">
+          <span class="meter-pill" id="c-len-val">3.5 metr</span>
+        </div>
+
+        <label>Qo‘shimcha imkoniyatlar</label>
+        <label class="chk-row"><input type="checkbox" id="c-furn" checked> Yumshoq yopiluvchi (Blum/Hettich) furnitura (+$80)</label>
+        <label class="chk-row"><input type="checkbox" id="c-stone"> Sun’iy tosh stoleshnitsa (+$150)</label>
+        <label class="chk-row"><input type="checkbox" id="c-led"> LED yoritish tizimi (+$40)</label>
+
+        <div class="calc-res">
+          <small>Taxminiy umumiy narx (o‘rnatish ichida):</small>
+          <b id="c-total">$1,480</b>
+          <small id="c-uzs">≈ 19,100,000 so‘m</small>
+        </div>
+
+        <a class="btn" id="c-send" href="#" target="_blank" rel="noopener">Shu hisob-kitobni Telegram'ga yuborish</a>
+      </div>
+
+      <h2 id="zamer-sec">Bepul o‘lchovga chaqirish (Zamer)</h2>
+      <div class="calc-box">
+        <label for="z-name">Ismingiz</label>
+        <input type="text" id="z-name" placeholder="Masalan: Sardor">
+
+        <label for="z-phone">Telefon raqamingiz</label>
+        <input type="tel" id="z-phone" placeholder="+998 90 123 45 67">
+
+        <label for="z-addr">Manzilingiz (Tuman / Mahalla)</label>
+        <input type="text" id="z-addr" placeholder="Masalan: Yangiyo‘l tumani">
+
+        <p style="margin: 14px 0 0;"><button class="btn" id="z-send">Bepul o‘lchovga yozilish</button></p>
+      </div>
+    </main>
+
+    <main id="v-favs" hidden>
+      <h2>Sevimli mebellar ❤️</h2>
+      <div class="g" id="fav-list"></div>
+      <p id="fav-send-wrap" style="margin-top: 14px;" hidden>
+        <a class="btn" id="fav-send-all" href="#" target="_blank" rel="noopener">Tanlanganlarni Telegram'da so‘rash</a>
+      </p>
     </main>
 
     <main id="v-orders" hidden>
@@ -805,8 +1112,8 @@
 
         <hr class="hr-gold">
         <h3>Topshirilgan obyekt (Reels) qo‘shish</h3>
-        <input id="r-title" placeholder="Obyekt nomi (masalan: Sergeli — Klassik oshxona)">
-        <input id="r-desc" placeholder="Qisqa tavsif (masalan: MDF bo‘yoq, 25 kunda topshirildi)">
+        <input id="r-title" placeholder="Obyekt nomi (masalan: Yangiyo‘l — Klassik oshxona)">
+        <input id="r-desc" placeholder="Qisqa tavsif (masalan: MDF bo‘yoq, 20 kunda topshirildi)">
         <input id="r-url" placeholder="Video havola (YouTube, Instagram, Google Drive yoki .mp4 link)">
         <input id="r-file" type="file" accept="video/*">
         <p><button class="btn" id="r-add">Reels qo‘shish</button></p>
@@ -823,16 +1130,20 @@
     <main id="v-detail" hidden></main>
   </div>
 
+  <a class="float-call" href="tel:+998978168708" title="Qo‘ng‘iroq qilish: +998 97 816 87 08">📞</a>
+
   <nav id="nav">
     <button id="n-home" data-v="home"><span>🏠</span>Asosiy</button>
     <button id="n-catalog" data-v="catalog"><span>🔍</span>Katalog</button>
     <button id="n-reels" data-v="reels"><span>🎬</span>Reels</button>
+    <button id="n-calc" data-v="calc"><span>🧮</span>Hisob</button>
     <button id="n-orders" data-v="orders"><span>🧾</span>Buyurtma</button>
     <button id="n-admin" data-v="admin"><span>⚙️</span>Admin</button>
   </nav>
 
   <script>
     const TG = "https://t.me/abulfayz1",
+      PHONE = "+998978168708",
       CATS = ["Oshxona", "Shkaf", "Yotoqxona", "Divan", "Stol-stul"],
       EM = { Oshxona: "🍽️", Shkaf: "🚪", Yotoqxona: "🛏️", Divan: "🛋️", "Stol-stul": "🪑" };
 
@@ -853,10 +1164,36 @@
       set(v) { try { localStorage.setItem("ian_orders", JSON.stringify(v)) } catch (e) { } }
     };
 
+    const favStore = {
+      get() { try { return JSON.parse(localStorage.getItem("ian_favs") || "[]") } catch (e) { return [] } },
+      set(v) { try { localStorage.setItem("ian_favs", JSON.stringify(v)) } catch (e) { } }
+    };
+
     const rls = {
       get() { try { return JSON.parse(localStorage.getItem("ian_reels") || "[]") } catch (e) { return [] } },
       set(v) { try { localStorage.setItem("ian_reels", JSON.stringify(v)) } catch (e) { } }
     };
+
+    function updateFavBadge() {
+      const cnt = favStore.get().length;
+      const b = $("fav-badge");
+      b.textContent = cnt;
+      b.hidden = cnt === 0;
+    }
+
+    function toggleFav(id, btn) {
+      let f = favStore.get();
+      if (f.includes(id)) {
+        f = f.filter(x => x !== id);
+        if (btn) { btn.classList.remove("liked"); btn.textContent = "🤍"; }
+      } else {
+        f.push(id);
+        if (btn) { btn.classList.add("liked"); btn.textContent = "❤️"; }
+      }
+      favStore.set(f);
+      updateFavBadge();
+      if (view === "favs") renderFavs();
+    }
 
     const types = () => [...new Set(CATS.concat(items.map(x => x.type).filter(Boolean)))],
       N = x => parseFloat((String(x || "").replace(/[^\d.]/g, "")) || "0") || 0;
@@ -903,6 +1240,12 @@
         b = E("div", "bd"),
         pr = E("div", "pr");
 
+      const liked = favStore.get().includes(it.id);
+      const fb = E("button", "fav-btn" + (liked ? " liked" : ""), liked ? "❤️" : "🤍");
+      fb.title = "Sevimlilarga qo‘shish";
+      fb.onclick = e => { e.stopPropagation(); toggleFav(it.id, fb); };
+      w.append(fb);
+
       if (it.old) w.append(E("span", "ak", "AKSIYA"));
       w.onclick = () => detail(it);
 
@@ -916,6 +1259,52 @@
       inner.append(w, b);
       a.append(inner);
       return a;
+    }
+
+    function renderFavs() {
+      const ids = favStore.get();
+      const favItems = items.filter(x => ids.includes(x.id));
+      $("fav-list").replaceChildren(...(favItems.length ? favItems.map(card) : [E("p", "mu", "Hali sevimli mebel tanlanmagan. Yoqqan mebel ustidagi 🤍 belgisini bosing.")]));
+      const wrap = $("fav-send-wrap");
+      if (favItems.length) {
+        wrap.hidden = false;
+        const msg = "Salom! Quyidagi tanlangan mebellar bo‘yicha ma’lumot olmoqchiman:\n" + favItems.map((x, i) => (i + 1) + ". " + x.name + (x.price ? " (" + x.price + ")" : "")).join("\n");
+        $("fav-send-all").href = TG + "?text=" + encodeURIComponent(msg);
+      } else {
+        wrap.hidden = true;
+      }
+    }
+
+    function updateCalc() {
+      const tSel = $("c-type"),
+        mSel = $("c-mat"),
+        len = parseFloat($("c-len").value) || 3.5,
+        perM = parseFloat(mSel.value) || 400;
+
+      $("c-len-val").textContent = len + " metr";
+      let total = Math.round(perM * len);
+      if ($("c-furn").checked) total += 80;
+      if ($("c-stone").checked) total += 150;
+      if ($("c-led").checked) total += 40;
+
+      $("c-total").textContent = "$" + total.toLocaleString("en-US");
+      const uzs = Math.round((total * 12900) / 100000) * 100000;
+      $("c-uzs").textContent = "≈ " + uzs.toLocaleString("ru-RU") + " so‘m";
+
+      const txt = `Salom! Saytdagi kalkulyator orqali hisobladim:\n• Turi: ${tSel.options[tSel.selectedIndex].text}\n• Material: ${mSel.options[mSel.selectedIndex].text}\n• Uzunligi: ${len} metr\n• Taxminiy narx: $${total} (≈ ${uzs.toLocaleString("ru-RU")} so‘m)`;
+      $("c-send").href = TG + "?text=" + encodeURIComponent(txt);
+    }
+
+    function sendZamer() {
+      const name = $("z-name").value.trim(),
+        phone = $("z-phone").value.trim(),
+        addr = $("z-addr").value.trim();
+      if (!name || !phone) {
+        alert("Iltimos, ismingiz va telefon raqamingizni kiriting.");
+        return;
+      }
+      const txt = `Salom! Bepul o‘lchov (Zamer) chaqirmoqchiman:\n• Ism: ${name}\n• Telefon: ${phone}\n• Manzil: ${addr || "Ko‘rsatilmagan"}`;
+      window.open(TG + "?text=" + encodeURIComponent(txt), "_blank");
     }
 
     function getEmbedUrl(url) {
@@ -970,7 +1359,7 @@
 
     function detail(it) {
       view = "detail";
-      ["home", "catalog", "reels", "orders", "admin"].forEach(k => $("v-" + k).hidden = true);
+      ["home", "catalog", "reels", "calc", "favs", "orders", "admin"].forEach(k => $("v-" + k).hidden = true);
       $("nav").hidden = true;
       const d = $("v-detail");
       d.hidden = false;
@@ -998,7 +1387,7 @@
 
       const sp = E("div", "sec");
       sp.append(E("h3", 0, "Xususiyatlari"));
-      [["Turi", it.type || "Mebel"], ["Narxi", it.price || "—"]].forEach(([k, v]) => {
+      [["Turi", it.type || "Mebel"], ["Narxi", it.price || "—"], ["Aloqa", "+998 97 816 87 08"]].forEach(([k, v]) => {
         const r = E("div", "row");
         r.append(E("span", "mu", k), E("b", 0, v));
         sp.appendChild(r);
@@ -1007,16 +1396,14 @@
       const s = E("div", "sec"),
         sr = E("div", "row"),
         si = E("div"),
-        sq = E("a", "btn", "Sotuvchidan so‘rash");
-      si.append(E("b", 0, "I.A.N MEBEL"), E("div", "mu", "Buyurtma bo‘yicha mebel"));
+        sq = E("a", "btn", "Qo‘ng‘iroq qilish: +998 97 816 87 08");
+      si.append(E("b", 0, "I.A.N MEBEL"), E("div", "mu", "Buyurtma bo‘yicha sifatli mebel"));
       sr.append(E("div", "logo2", "IAN"), si);
-      sq.href = TG;
-      sq.target = "_blank";
-      sq.rel = "noopener";
+      sq.href = "tel:" + PHONE;
       s.append(E("h3", 0, "Sotuvchi"), sr, sq);
 
       const ob = E("div", "obar");
-      ob.append(ordA(it, "Buyurtma berish"));
+      ob.append(ordA(it, "Telegram orqali buyurtma berish"));
 
       d.append(bar, media, p, ab, sp, s, ob);
       scrollTo(0, 0);
@@ -1211,13 +1598,16 @@
       view = v;
       $("v-detail").hidden = true;
       $("nav").hidden = false;
-      ["home", "catalog", "reels", "orders", "admin"].forEach(k => {
+      ["home", "catalog", "reels", "calc", "favs", "orders", "admin"].forEach(k => {
         $("v-" + k).hidden = k !== v;
-        $("n-" + k).classList.toggle("on", k === v);
+        const nb = $("n-" + k);
+        if (nb) nb.classList.toggle("on", k === v);
       });
       if (v === "home") home();
       if (v === "catalog") catalog();
       if (v === "reels") renderReels();
+      if (v === "calc") updateCalc();
+      if (v === "favs") renderFavs();
       if (v === "orders") orders();
       if (v === "admin") adm();
       scrollTo(0, 0);
@@ -1229,13 +1619,26 @@
         const srvReels = await api("/api/reels");
         if (Array.isArray(srvReels) && srvReels.length) reels = srvReels;
       } catch (e) { }
+      updateFavBadge();
       go(view === "detail" ? "home" : view);
     }
 
     $("q").oninput = e => { q = e.target.value; home() };
     $("sort").onchange = e => { sortBy = e.target.value; home() };
-    $("btn-cat-shortcut").onclick = () => go("catalog");
-    $("btn-ord-shortcut").onclick = () => go("orders");
+    $("btn-fav-shortcut").onclick = () => go("favs");
+    $("btn-calc-shortcut").onclick = () => go("calc");
+    $("open-calc-top").onclick = () => go("calc");
+    $("open-zamer-top").onclick = () => {
+      go("calc");
+      setTimeout(() => $("zamer-sec").scrollIntoView({ behavior: "smooth" }), 80);
+    };
+
+    ["c-type", "c-mat", "c-len", "c-furn", "c-stone", "c-led"].forEach(id => {
+      $(id).addEventListener("input", updateCalc);
+      $(id).addEventListener("change", updateCalc);
+    });
+    $("z-send").onclick = sendZamer;
+
     $("add").onclick = addItem;
     $("cx").onclick = cancelEdit;
     $("r-add").onclick = addReel;
