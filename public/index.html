@@ -47,14 +47,14 @@
         repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 1px, transparent 1px, transparent 18px),
         linear-gradient(180deg, #3e0d1a 0%, #2a0710 100%);
       color: var(--tx-light);
-      font: 15px/1.45 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font: 14px/1.4 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       padding-bottom: 96px;
     }
 
     .w {
       max-width: 960px;
       margin: auto;
-      padding: 0 14px;
+      padding: 0 12px;
     }
 
     /* Header */
@@ -66,8 +66,8 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--ln-gold);
-      margin: 0 -14px 12px;
-      padding: 12px 14px;
+      margin: 0 -12px 10px;
+      padding: 10px 12px;
     }
 
     .top {
@@ -82,7 +82,7 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       color: var(--gold-light);
-      font-size: 21px;
+      font-size: 20px;
       white-space: nowrap;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
@@ -90,9 +90,9 @@
     .logo span {
       display: block;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 500;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.2px;
       color: var(--mu-light);
       text-transform: uppercase;
       margin-top: -2px;
@@ -105,8 +105,8 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--ln-gold);
       background: rgba(212, 175, 55, 0.12);
@@ -114,93 +114,81 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.95);
     }
 
     .search-wrap {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       gap: 8px;
     }
 
     #q,
     input,
-    select {
+    select,
+    textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border: 1px solid var(--ln-gold);
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.08);
       color: var(--tx-light);
       font: inherit;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
     }
 
     #q::placeholder,
-    input::placeholder {
+    input::placeholder,
+    textarea::placeholder {
       color: rgba(253, 248, 238, 0.55);
-    }
-
-    #q:focus,
-    input:focus,
-    select:focus {
-      border-color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.13);
     }
 
     select {
       width: auto;
-      min-width: 122px;
+      min-width: 112px;
       background-color: #2c0811;
       color: var(--gold-light);
-      font-size: 13px;
-      padding: 10px 10px;
+      font-size: 12.5px;
+      padding: 9px 8px;
       cursor: pointer;
     }
 
     /* Promo Banner */
     .ban {
-      position: relative;
       background: linear-gradient(135deg, #4f1323 0%, #2b0710 100%);
       border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin: 6px 0 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(212, 175, 55, 0.14);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin: 4px 0 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(212, 175, 55, 0.14);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .ban-tag {
       display: inline-block;
-      font-size: 10px;
-      letter-spacing: 1.8px;
+      font-size: 9.5px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--gold-light);
       border: 1px solid var(--ln-gold);
       padding: 2px 8px;
       border-radius: 20px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .ban-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 16px;
+      font-size: 14.5px;
       color: var(--tx-light);
     }
 
     .ban b {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 24px;
+      font-size: 20px;
       color: var(--gold-light);
       white-space: nowrap;
     }
@@ -208,9 +196,9 @@
     /* Category Chips */
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 2px 0 14px;
+      padding: 2px 0 12px;
       scrollbar-width: none;
     }
 
@@ -223,13 +211,12 @@
       border: 1px solid var(--ln-gold);
       background: rgba(255, 255, 255, 0.06);
       color: var(--tx-light);
-      padding: 8px 16px;
-      border-radius: 22px;
+      padding: 7px 14px;
+      border-radius: 20px;
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .chip.on {
@@ -237,25 +224,20 @@
       color: #231206;
       border-color: var(--gold-light);
       font-weight: 700;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
     }
 
-    /* Product Grid */
+    /* Product Grid: 2 columns on mobile, 4 on desktop */
     .g {
       display: grid;
-      gap: 16px;
-      grid-template-columns: 1fr;
+      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 760px) {
       .g {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 860px) {
-      .g {
-        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -264,17 +246,16 @@
       position: relative;
       background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
       color: var(--tx-dark);
-      border-radius: 20px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--gold);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-      padding: 8px;
-      transition: transform 0.2s ease;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      padding: 5px;
     }
 
     .card-inner {
       border: 1px solid rgba(184, 145, 63, 0.38);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       background: #fff;
       height: 100%;
@@ -303,7 +284,7 @@
     .trk img {
       flex: 0 0 100%;
       width: 100%;
-      aspect-ratio: 4/3;
+      aspect-ratio: 4/4.2;
       object-fit: cover;
       scroll-snap-align: center;
       scroll-snap-stop: always;
@@ -311,33 +292,33 @@
 
     .cnt {
       position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(36, 6, 14, 0.78);
+      right: 6px;
+      bottom: 6px;
+      background: rgba(36, 6, 14, 0.8);
       border: 1px solid var(--ln-gold);
       color: var(--gold-light);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 12px;
+      padding: 1px 7px;
+      border-radius: 10px;
     }
 
     .ak {
       position: absolute;
-      left: 10px;
-      top: 10px;
+      left: 6px;
+      top: 6px;
       background: #360b16;
       border: 1px solid var(--gold);
       color: var(--gold-light);
       font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      border-radius: 20px;
+      font-size: 9.5px;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 14px;
     }
 
     .bd {
-      padding: 14px 14px 16px;
+      padding: 9px 8px 10px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -346,37 +327,42 @@
 
     .tg {
       color: var(--gold-dark);
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .nm {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--tx-dark);
-      margin: 0 0 6px;
-      line-height: 1.3;
+      margin: 0 0 4px;
+      line-height: 1.25;
       cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .pr {
-      margin: 2px 0 14px;
+      margin: 2px 0 9px;
     }
 
     .pr b {
-      font-size: 19px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #360b16;
     }
 
     .pr s {
+      display: block;
       color: var(--mu-dark);
-      margin-left: 6px;
-      font-size: 13px;
+      font-size: 11px;
+      margin-top: 1px;
     }
 
     .btn {
@@ -384,25 +370,106 @@
       text-align: center;
       background: var(--gold-grad);
       color: #241204;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 9px 8px;
+      border-radius: 10px;
       text-decoration: none;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       border: 1px solid #f5dc8b;
-      box-shadow: 0 4px 12px rgba(184, 145, 63, 0.35);
+      box-shadow: 0 3px 10px rgba(184, 145, 63, 0.3);
       cursor: pointer;
       width: 100%;
       margin-top: auto;
-      transition: transform 0.15s, filter 0.15s;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-      filter: brightness(0.95);
+    /* Reels Section (Topshirilgan obyektlar) */
+    .reels-sub {
+      color: var(--mu-light);
+      font-size: 13px;
+      margin: -6px 0 14px;
+    }
+
+    .reels-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .reels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .reel-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
+      color: var(--tx-dark);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .reel-box {
+      border: 1px solid rgba(184, 145, 63, 0.38);
+      border-radius: 13px;
+      overflow: hidden;
+      background: #1a050b;
+    }
+
+    .reel-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: #120307;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reel-media video,
+    .reel-media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .reel-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(54, 11, 22, 0.88);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .reel-body {
+      background: #fff;
+      padding: 12px 14px 14px;
+    }
+
+    .reel-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #360b16;
+      margin: 0 0 4px;
+    }
+
+    .reel-desc {
+      color: var(--mu-dark);
+      font-size: 13px;
+      margin: 0 0 10px;
     }
 
     .mu {
@@ -412,62 +479,59 @@
     h2 {
       font-family: "Playfair Display", Georgia, serif;
       color: var(--gold-light);
-      font-size: 24px;
-      margin: 16px 0 14px;
-      letter-spacing: 0.5px;
+      font-size: 23px;
+      margin: 14px 0 12px;
     }
 
     /* Catalog Tiles */
     .tiles {
       display: grid;
-      gap: 12px;
+      gap: 10px;
       grid-template-columns: repeat(2, 1fr);
     }
 
     .tile {
       background: linear-gradient(180deg, #ffffff 0%, #fbf6ea 100%);
       border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 20px 12px;
+      border-radius: 16px;
+      padding: 18px 10px;
       text-align: center;
       color: var(--tx-dark);
       font: inherit;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
     .tile b {
       display: block;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 17px;
+      font-size: 16px;
       margin-top: 6px;
       color: #360b16;
     }
 
     .tile .mu {
       color: var(--mu-dark);
-      font-size: 13px;
+      font-size: 12.5px;
       margin-top: 2px;
     }
 
     .em {
-      font-size: 36px;
+      font-size: 32px;
     }
 
     /* Orders & Admin Panels */
     .pan, .sec {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--ln-gold);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 14px 15px;
       margin: 12px 0;
-      backdrop-filter: blur(8px);
     }
 
     .sec h3, .pan h3 {
       font-family: "Playfair Display", Georgia, serif;
       color: var(--gold-light);
-      margin: 6px 0 10px;
+      margin: 8px 0;
     }
 
     .row {
@@ -475,7 +539,7 @@
       justify-content: space-between;
       gap: 10px;
       align-items: center;
-      padding: 11px 0;
+      padding: 10px 0;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
     }
 
@@ -495,9 +559,9 @@
       background: rgba(212, 175, 55, 0.14);
       color: var(--gold-light);
       border-radius: 10px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
     }
 
@@ -513,7 +577,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--gold);
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 7px 2px calc(7px + env(safe-area-inset-bottom, 0px));
     }
 
     nav button {
@@ -522,16 +586,17 @@
       border: 0;
       color: var(--mu-light);
       font: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
+      padding: 2px 0;
     }
 
     nav button span {
-      font-size: 20px;
+      font-size: 19px;
     }
 
     nav button.on {
@@ -543,19 +608,19 @@
     .dtop {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 0;
+      gap: 10px;
+      padding: 12px 0;
     }
 
     .dtop b {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--gold-light);
     }
 
     .detail-card {
       border: 1.5px solid var(--gold);
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       background: #fff;
     }
@@ -566,7 +631,7 @@
 
     .big1 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--gold-light);
     }
@@ -574,12 +639,11 @@
     .dc {
       background: var(--gold-grad);
       color: #231206;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 20px;
-      margin-left: 10px;
-      vertical-align: middle;
+      margin-left: 8px;
     }
 
     .obar {
@@ -588,21 +652,21 @@
       right: 0;
       bottom: 0;
       z-index: 35;
-      padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
       background: rgba(34, 6, 13, 0.96);
       border-top: 1px solid var(--gold);
     }
 
     .obar a {
-      padding: 14px;
-      font-size: 15px;
+      padding: 13px;
+      font-size: 14px;
     }
 
     .logo2 {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       flex: none;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--gold-grad);
       color: #231206;
       font-family: "Playfair Display", Georgia, serif;
@@ -610,7 +674,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .row > div:first-child {
@@ -629,8 +693,8 @@
     }
 
     .th img {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--gold);
@@ -647,11 +711,10 @@
       width: 22px;
       height: 22px;
       padding: 0;
-      line-height: 1;
     }
 
-    #panel input {
-      margin: 6px 0;
+    #panel input, #panel textarea {
+      margin: 5px 0;
     }
 
     #cx {
@@ -659,6 +722,12 @@
       color: var(--tx-light);
       border: 1px solid var(--ln-gold);
       box-shadow: none;
+    }
+
+    .hr-gold {
+      border: 0;
+      border-top: 1px solid var(--ln-gold);
+      margin: 18px 0 12px;
     }
   </style>
 </head>
@@ -701,6 +770,12 @@
       <div class="tiles" id="cats"></div>
     </main>
 
+    <main id="v-reels" hidden>
+      <h2>Topshirilgan obyektlar</h2>
+      <p class="reels-sub">Mijozlarga o‘rnatib, topshirilgan mebel loyihalaridan qisqa videolar</p>
+      <div class="reels-grid" id="reels-list"></div>
+    </main>
+
     <main id="v-orders" hidden>
       <h2>Buyurtmalarim</h2>
       <div id="ol"></div>
@@ -727,6 +802,18 @@
         <p><button class="btn" id="add">Qo‘shish</button></p>
         <p><button class="btn" id="cx" hidden>Bekor qilish</button></p>
         <p id="msg" class="mu"></p>
+
+        <hr class="hr-gold">
+        <h3>Topshirilgan obyekt (Reels) qo‘shish</h3>
+        <input id="r-title" placeholder="Obyekt nomi (masalan: Sergeli — Klassik oshxona)">
+        <input id="r-desc" placeholder="Qisqa tavsif (masalan: MDF bo‘yoq, 25 kunda topshirildi)">
+        <input id="r-url" placeholder="Video havola (YouTube, Instagram, Google Drive yoki .mp4 link)">
+        <input id="r-file" type="file" accept="video/*">
+        <p><button class="btn" id="r-add">Reels qo‘shish</button></p>
+        <p id="r-msg" class="mu"></p>
+        <div id="r-admin-list"></div>
+
+        <hr class="hr-gold">
         <h3>Mebellar</h3>
         <div id="dl"></div>
         <p><button class="sm" id="lo">Chiqish</button></p>
@@ -737,9 +824,10 @@
   </div>
 
   <nav id="nav">
-    <button id="n-home" data-v="home"><span>🏠</span>Bosh sahifa</button>
+    <button id="n-home" data-v="home"><span>🏠</span>Asosiy</button>
     <button id="n-catalog" data-v="catalog"><span>🔍</span>Katalog</button>
-    <button id="n-orders" data-v="orders"><span>🧾</span>Buyurtmalarim</button>
+    <button id="n-reels" data-v="reels"><span>🎬</span>Reels</button>
+    <button id="n-orders" data-v="orders"><span>🧾</span>Buyurtma</button>
     <button id="n-admin" data-v="admin"><span>⚙️</span>Admin</button>
   </nav>
 
@@ -758,11 +846,16 @@
       return d;
     };
 
-    let items = [], admin = false, cat = "Hammasi", q = "", sortBy = "def", view = "home", editId = null, ep = [];
+    let items = [], reels = [], admin = false, cat = "Hammasi", q = "", sortBy = "def", view = "home", editId = null, ep = [];
 
     const ls = {
       get() { try { return JSON.parse(localStorage.getItem("ian_orders") || "[]") } catch (e) { return [] } },
       set(v) { try { localStorage.setItem("ian_orders", JSON.stringify(v)) } catch (e) { } }
+    };
+
+    const rls = {
+      get() { try { return JSON.parse(localStorage.getItem("ian_reels") || "[]") } catch (e) { return [] } },
+      set(v) { try { localStorage.setItem("ian_reels", JSON.stringify(v)) } catch (e) { } }
     };
 
     const types = () => [...new Set(CATS.concat(items.map(x => x.type).filter(Boolean)))],
@@ -819,15 +912,65 @@
       const nm = E("div", "nm", it.name);
       nm.onclick = () => detail(it);
 
-      b.append(E("div", "tg", it.type || "Klassik mebel"), nm, pr, ordA(it, "Buyurtma berish"));
+      b.append(E("div", "tg", it.type || "Mebel"), nm, pr, ordA(it, "Buyurtma"));
       inner.append(w, b);
       a.append(inner);
       return a;
     }
 
+    function getEmbedUrl(url) {
+      if (!url) return "";
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) return "https://www.youtube.com/embed/" + yt[1];
+      return "";
+    }
+
+    function renderReels() {
+      const list = $("reels-list");
+      const all = reels.length ? reels : rls.get();
+      if (!all.length) {
+        list.replaceChildren(E("p", "mu", "Hali topshirilgan obyekt videolari qo‘shilmagan. Admin paneldan qo‘shishingiz mumkin."));
+        return;
+      }
+      list.replaceChildren(...all.map(rv => {
+        const cardEl = E("article", "reel-card"),
+          box = E("div", "reel-box"),
+          media = E("div", "reel-media");
+
+        media.append(E("span", "reel-badge", "Topshirilgan obyekt"));
+
+        const emb = getEmbedUrl(rv.videoUrl || "");
+        if (emb) {
+          const ifr = document.createElement("iframe");
+          ifr.src = emb;
+          ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          ifr.allowFullscreen = true;
+          media.appendChild(ifr);
+        } else {
+          const vid = document.createElement("video");
+          vid.src = rv.videoUrl || rv.videoData || "";
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          media.appendChild(vid);
+        }
+
+        const body = E("div", "reel-body");
+        body.append(
+          E("div", "reel-title", rv.title || "Topshirilgan loyiha"),
+          E("p", "reel-desc", rv.desc || "Mijozga o‘rnatib topshirilgan mebel."),
+          ordA({ id: rv.id || rv.title, name: "Shu kabi obyekt: " + (rv.title || "Mebel"), price: "" }, "Shunga o‘xshash buyurtma")
+        );
+
+        box.append(media, body);
+        cardEl.appendChild(box);
+        return cardEl;
+      }));
+    }
+
     function detail(it) {
       view = "detail";
-      ["home", "catalog", "orders", "admin"].forEach(k => $("v-" + k).hidden = true);
+      ["home", "catalog", "reels", "orders", "admin"].forEach(k => $("v-" + k).hidden = true);
       $("nav").hidden = true;
       const d = $("v-detail");
       d.hidden = false;
@@ -911,7 +1054,72 @@
         s.append(E("b", 0, o.name), E("div", "mu", (o.price || "") + " · " + new Date(o.t).toLocaleString("uz-UZ")));
         r.append(s, E("span", "st", "Adminga yuborildi"));
         return r;
-      }) : [E("p", "mu", "Hali buyurtma yo‘q. Mebel tanlab “Buyurtma berish” ni bosing.")]));
+      }) : [E("p", "mu", "Hali buyurtma yo‘q. Mebel tanlab “Buyurtma” ni bosing.")]));
+    }
+
+    function renderAdminReels() {
+      const wrap = $("r-admin-list");
+      const all = reels.length ? reels : rls.get();
+      wrap.replaceChildren(...all.map((rv, idx) => {
+        const r = E("div", "row"),
+          del = E("button", "sm", "O‘chirish");
+        del.onclick = async () => {
+          if (!confirm("Reels o‘chirilsinmi?")) return;
+          if (rv.id && reels.length) {
+            try { await api("/api/reels/" + rv.id, { method: "DELETE" }); } catch (e) { }
+          }
+          const cur = rls.get().filter((_, i) => i !== idx);
+          rls.set(cur);
+          reels = reels.filter((_, i) => i !== idx);
+          renderAdminReels();
+        };
+        r.append(E("span", 0, "🎬 " + (rv.title || "Obyekt")), del);
+        return r;
+      }));
+    }
+
+    async function addReel() {
+      const title = $("r-title").value.trim(),
+        desc = $("r-desc").value.trim(),
+        url = $("r-url").value.trim(),
+        file = $("r-file").files[0],
+        msg = $("r-msg");
+
+      if (!title || (!url && !file)) {
+        msg.textContent = "Obyekt nomi va video havola yoki video fayl kerak";
+        return;
+      }
+
+      let videoData = url;
+      if (file) {
+        videoData = await new Promise((resolve, reject) => {
+          const rd = new FileReader();
+          rd.onload = () => resolve(rd.result);
+          rd.onerror = reject;
+          rd.readAsDataURL(file);
+        });
+      }
+
+      const newReel = { id: "r_" + Date.now(), title, desc, videoUrl: url, videoData };
+      const cur = rls.get();
+      cur.unshift(newReel);
+      rls.set(cur);
+      reels = cur;
+
+      try {
+        await fetch("/api/reels", {
+          method: "POST",
+          headers: J,
+          body: JSON.stringify({ title, desc, videoUrl: url })
+        }).catch(() => { });
+      } catch (e) { }
+
+      $("r-title").value = "";
+      $("r-desc").value = "";
+      $("r-url").value = "";
+      $("r-file").value = "";
+      msg.textContent = "Reels qo‘shildi ✓";
+      renderAdminReels();
     }
 
     async function adm() {
@@ -938,6 +1146,8 @@
         r.append(E("span", 0, it.name), e, x);
         return r;
       }));
+
+      renderAdminReels();
     }
 
     function startEdit(it) {
@@ -1001,12 +1211,13 @@
       view = v;
       $("v-detail").hidden = true;
       $("nav").hidden = false;
-      ["home", "catalog", "orders", "admin"].forEach(k => {
+      ["home", "catalog", "reels", "orders", "admin"].forEach(k => {
         $("v-" + k).hidden = k !== v;
         $("n-" + k).classList.toggle("on", k === v);
       });
       if (v === "home") home();
       if (v === "catalog") catalog();
+      if (v === "reels") renderReels();
       if (v === "orders") orders();
       if (v === "admin") adm();
       scrollTo(0, 0);
@@ -1014,6 +1225,10 @@
 
     async function load() {
       try { items = await api("/api/items") } catch (e) { }
+      try {
+        const srvReels = await api("/api/reels");
+        if (Array.isArray(srvReels) && srvReels.length) reels = srvReels;
+      } catch (e) { }
       go(view === "detail" ? "home" : view);
     }
 
@@ -1023,6 +1238,7 @@
     $("btn-ord-shortcut").onclick = () => go("orders");
     $("add").onclick = addItem;
     $("cx").onclick = cancelEdit;
+    $("r-add").onclick = addReel;
 
     $("lo").onclick = async () => { await api("/api/logout", { method: "POST" }); admin = false; adm() };
     $("go").onclick = async () => {
